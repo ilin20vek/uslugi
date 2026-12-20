@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ролики, которые находят вам покупателей - «Бизнес по-русски»</title>
+<meta name="description" content="Снимаем, монтируем, режем рилсы. От вас - только рассказать о своём деле.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Бизнес по-русски">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Ролики, которые находят вам покупателей">
+<meta property="og:description" content="Снимаем, монтируем, режем рилсы. От вас - только рассказать о своём деле.">
+<meta property="og:image" content="https://ilin20vek.github.io/uslugi/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Бизнес по-русски: ролики, которые находят вам покупателей">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ролики, которые находят вам покупателей">
+<meta name="twitter:description" content="Снимаем, монтируем, режем рилсы. От вас - только рассказать о своём деле.">
+<meta name="twitter:image" content="https://ilin20vek.github.io/uslugi/og.jpg">
+<meta name="theme-color" content="#F5F2EC">
+<script>
+/* Ролики разделов. Вписывает Прохор: поля v (ролик в папке v), o (обложка в папке o), podpis; обложка 540x960.
+   Пустой массив - ленты в разделе нет, раздел остаётся текстом. */
+const ROLIKI = {
+  montazh: [
+    {v:'v/semka-bobrov-t05-bog-daet-rebenka.mp4', o:'o/semka-bobrov-t05-bog-daet-rebenka.jpg', podpis:'Рожать ребёнка, если нет денег? · Бобров'},
+    {v:'v/semka-bobrov-t06-kak-vybirat-muzha.mp4', o:'o/semka-bobrov-t06-kak-vybirat-muzha.jpg', podpis:'Каким прежде всего должен быть муж? · Бобров'}
+  ],
+  rilsy: [
+    {v:'v/rilsy-ilin-01-komu-nuzhny-lyudi.mp4', o:'o/rilsy-ilin-01-komu-nuzhny-lyudi.jpg', podpis:'Кому нужны люди, если работают роботы? · Ильин'},
+    {v:'v/rilsy-ilin-04-ty-sebe-nuzhen.mp4', o:'o/rilsy-ilin-04-ty-sebe-nuzhen.jpg', podpis:'Ты себе нужен или нет? Матрица или деревня · Ильин'},
+    {v:'v/rilsy-ilin-14-ya-normalnyy.mp4', o:'o/rilsy-ilin-14-ya-normalnyy.jpg', podpis:'Может, я нормальный? · Ильин'}
+  ],
+  semka: [
+    {v:'v/semka-bobrov-t01-haos.mp4', o:'o/semka-bobrov-t01-haos.jpg', podpis:'Отчего в мире нарастает хаос? · Бобров'},
+    {v:'v/semka-bobrov-t02-marks.mp4', o:'o/semka-bobrov-t02-marks.jpg', podpis:'Как же Карл Маркс? Всё с головы на ноги · Бобров'},
+    {v:'v/semka-bobrov-t03-piramida-maslou.mp4', o:'o/semka-bobrov-t03-piramida-maslou.jpg', podpis:'Пирамида Маслоу и подвиг Матросова · Бобров'}
+  ],
+  ii: [
+    {v:'v/ii-en-01-who-needs-people.mp4', o:'o/ii-en-01-who-needs-people.jpg', podpis:'Who needs people if robots take the work? · Ильин, английская версия'},
+    {v:'v/ii-en-02-robots-95.mp4', o:'o/ii-en-02-robots-95.jpg', podpis:'How will people earn when robots take 95% of the work? · Ильин, английская версия'},
+    {v:'v/ii-en-04-matrix-or-village.mp4', o:'o/ii-en-04-matrix-or-village.jpg', podpis:'The Matrix or the village · Ильин, английская версия'},
+    {v:'v/ii-en-07-future-no-apocalypse.mp4', o:'o/ii-en-07-future-no-apocalypse.jpg', podpis:'I don\'t believe in that future · Ильин, английская версия'}
+  ]
+};
+</script>
+<style>
+@font-face{font-family:'Sofia Sans';src:url(fonts/sofia-sans-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Sofia Sans';src:url(fonts/sofia-sans-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'SSEC';src:url(fonts/sofia-sans-extra-condensed-800.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'OST';src:url(fonts/old-standard-tt-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+
+/* палитра круга 3 Форма.ТТ: --ak только крупное и знаки (3,2:1), --akt мелкий текст и кнопки (5,2:1) */
+:root{--bg:#F5F2EC;--tmn:#ECE7DF;--pl:#FFFFFF;--li:#DAD4CA;--tx:#151515;--tx2:#34322E;--mut:#615E58;--ak:#E8590C;--akt:#B53D0B;--hd:'SSEC','Arial Narrow',sans-serif;--sr:'OST',Georgia,serif}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--tx);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:400 19px/1.5 'Sofia Sans',system-ui,sans-serif}
+img{display:block;max-width:100%}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:800}
+ul,ol{margin:0;padding:0;list-style:none}
+.nw{white-space:nowrap}
+.w{max-width:1240px;margin:0 auto;padding:0 32px}
+
+/* кнопка */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--akt);color:#fff;border-radius:999px;padding:18px 30px;text-decoration:none;font:700 19px/1.1 'Sofia Sans';white-space:nowrap;transition:background .15s}
+.b:hover{background:#9C3409}
+.b:after{content:"";width:22px;height:14px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'%3E%3Cpath d='M0 7h19M13 1l6 6-6 6' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* шапка */
+.shapka{position:sticky;top:0;z-index:20;background:rgba(245,242,236,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--li)}
+.shapka .w{display:flex;align-items:center;gap:24px;height:64px}
+.marka{color:var(--tx);text-decoration:none;font:800 28px/1 var(--hd);letter-spacing:.01em;white-space:nowrap}
+.marka i{font-style:normal;color:var(--ak)}
+.menu{display:flex;gap:4px;margin-left:auto}
+.menu a{color:var(--tx2);text-decoration:none;font:700 16px/1 'Sofia Sans';padding:10px 14px;border-radius:999px;white-space:nowrap}
+.menu a:hover{background:rgba(232,89,12,.12);color:var(--tx)}
+.shapka .b{padding:11px 18px;font-size:15px;gap:10px}
+.shapka .b:after{width:16px;height:11px}
+
+/* первый экран */
+.afisha{min-height:calc(100svh - 64px);display:flex;align-items:center;border-bottom:1px solid var(--li)}
+.afisha>.w{width:100%;display:grid;grid-template-columns:1.22fr 1fr;gap:clamp(40px,5vw,80px);align-items:end;padding-top:64px;padding-bottom:64px}
+.afisha h1{font:800 clamp(66px,8.6vw,132px)/.88 var(--hd);letter-spacing:.002em;margin:0 0 34px}
+.afisha h1 span{color:var(--ak)}
+.pod{margin:0 0 36px;max-width:30em}
+.pod b{display:block;font:700 clamp(21px,1.8vw,25px)/1.25 'Sofia Sans'}
+.pod i{display:block;margin-top:6px;font:italic 400 clamp(23px,2.1vw,29px)/1.3 var(--sr);color:var(--tx2)}
+
+/* указатель четырёх услуг */
+.ukaz{border-top:2px solid var(--tx)}
+.ukaz a{display:grid;grid-template-columns:52px 1fr 26px;gap:2px 14px;align-items:baseline;padding:18px 0 17px;border-bottom:1px solid var(--li);text-decoration:none;color:var(--tx)}
+.ukaz em{font:800 20px/1 var(--hd);font-style:normal;color:var(--ak)}
+.ukaz b{font:800 clamp(42px,4.2vw,60px)/.95 var(--hd)}
+.ukaz span{grid-column:2;font-size:16px;line-height:1.35;color:var(--mut)}
+.ukaz a:after{content:"";grid-column:3;grid-row:1;align-self:center;width:22px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'%3E%3Cpath d='M0 7h19M13 1l6 6-6 6' fill='none' stroke='%23E8590C' stroke-width='2.2'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .15s}
+.ukaz a:hover b{color:var(--akt)}
+.ukaz a:hover:after{transform:translateX(5px)}
+
+/* разделы услуг */
+.razdel{padding:clamp(72px,9vw,128px) 0;border-bottom:1px solid var(--li)}
+.razdel.tmn{background:var(--tmn)}
+.razdel>.w{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+.nom{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:0 0 22px;font:700 17px/1 'Sofia Sans';color:var(--akt);letter-spacing:.02em}
+.nom b{font:800 24px/1 var(--hd);color:var(--ak);letter-spacing:.02em}
+.razdel h2,.zag,.final h2{text-wrap:balance}
+.razdel h2{grid-column:1/11;font:800 clamp(46px,6.4vw,92px)/.94 var(--hd);letter-spacing:.002em;margin:0 0 clamp(32px,4vw,56px)}
+.tekst{grid-column:6/13}
+.tekst p+p{margin-top:16px}
+.tekst .lid{font:italic 400 clamp(23px,2vw,28px)/1.32 var(--sr);color:var(--tx)}
+.tekst .ud{font-weight:700;font-size:21px;line-height:1.35;padding-left:18px;border-left:3px solid var(--ak);margin-top:26px}
+.tekst .tech{color:var(--tx2)}
+
+/* ИИ: две половины */
+.dve{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dve article{background:var(--pl);border-radius:18px;padding:32px 32px 30px;border-top:3px solid var(--ak)}
+.dve h3{font:800 clamp(32px,3vw,44px)/1 var(--hd);margin:0 0 18px}
+.dve p+p{margin-top:12px}
+.dve .lid{font:italic 400 clamp(22px,1.9vw,26px)/1.32 var(--sr)}
+.dve .ud{font-weight:700}
+
+/* лента роликов раздела */
+.lenta{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:28px 18px;align-items:start;margin-top:clamp(48px,5vw,72px)}
+.lenta[hidden]{display:none}
+.ril{min-width:0}
+.ob{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#222;box-shadow:0 14px 36px rgba(40,30,20,.18)}
+.ob img,.ob video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border:0}
+button.ob:after{content:"";position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;background:var(--ak) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M19 15l15 9-15 9z' fill='%23fff'/%3E%3C/svg%3E") center/48px no-repeat}
+button.ob:hover,button.ob:focus-visible{outline:2px solid var(--ak);outline-offset:3px}
+.ril .nz{display:block;margin:12px 2px 0;font:700 17px/1.3 'Sofia Sans';color:var(--tx)}
+
+/* от вас и от нас */
+.dvoe{padding:clamp(72px,9vw,128px) 0;background:var(--tmn);border-bottom:1px solid var(--li)}
+.zag{font:800 clamp(46px,6.4vw,92px)/.94 var(--hd);margin:0 0 clamp(32px,4vw,52px)}
+.metka{display:flex;align-items:center;gap:14px;margin:0 0 22px;font:700 17px/1 'Sofia Sans';color:var(--akt)}
+.metka:before{content:"";width:28px;height:2px;background:var(--ak)}
+.storony{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.storony article{background:var(--pl);border-radius:18px;padding:30px 32px 28px;border-top:3px solid var(--li)}
+.storony article.my{border-top-color:var(--ak)}
+.storony h3{font:800 clamp(34px,3.4vw,48px)/1 var(--hd);margin:0 0 20px}
+.storony article.my h3{color:var(--ak)}
+.storony li{position:relative;padding:12px 0 12px 26px;border-top:1px solid var(--li);line-height:1.4}
+.storony li:before{content:"";position:absolute;left:0;top:1.28em;width:12px;height:2px;background:var(--ak)}
+
+/* как начать */
+.nachalo{padding:clamp(72px,9vw,128px) 0;border-bottom:1px solid var(--li)}
+.shagi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:n}
+.shagi li{counter-increment:n;border-top:2px solid var(--tx);padding-top:20px}
+.shagi li:before{content:counter(n,decimal-leading-zero);display:block;font:800 clamp(64px,6vw,88px)/.9 var(--hd);color:var(--ak);margin-bottom:16px}
+.shagi b{display:block;font-weight:700;font-size:20px;line-height:1.35}
+.shagi span{display:block;margin-top:6px;color:var(--mut);line-height:1.45}
+
+/* напоследок */
+.final{padding:clamp(80px,10vw,140px) 0 clamp(64px,7vw,96px);background:var(--tmn)}
+.final h2{font:800 clamp(46px,6.4vw,92px)/.94 var(--hd);max-width:13.5em;margin:0 0 44px}
+.final h2 span{color:var(--ak)}
+.final .b{font-size:21px;padding:21px 36px}
+.podval{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;margin-top:clamp(72px,8vw,112px);padding-top:26px;border-top:1px solid #CFC7BA}
+.podval .marka{font-size:24px}
+.podval nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.podval nav a{color:var(--mut);text-decoration:none;font-size:16px}
+.podval nav a:hover{color:var(--tx)}
+
+/* прилипшая кнопка - только телефон */
+.lipkaya{display:none}
+
+@media(max-width:1000px){
+  .w{padding:0 24px}
+  .menu{display:none}
+  .shapka .b{margin-left:auto}
+  .afisha{min-height:0;display:block}
+  .afisha>.w{grid-template-columns:1fr;gap:48px;padding-top:48px}
+  .razdel h2{grid-column:1/-1}
+  .tekst{grid-column:1/-1;max-width:40em}
+  .lenta{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:700px){
+  body{font-size:18px}
+  .w{padding:0 20px}
+  .shapka .w{height:56px}
+  html{scroll-padding-top:64px}
+  .marka{font-size:26px}
+  .shapka .b{display:none}
+  .afisha>.w{padding-top:34px;padding-bottom:44px;gap:40px}
+  .afisha h1{font-size:clamp(56px,18.4vw,84px);line-height:.88;margin-bottom:24px}
+  .pod{margin-bottom:28px}
+  .pod b{font-size:20px}
+  .pod i{font-size:23px}
+  .afisha .b{width:100%}
+  .ukaz a{grid-template-columns:40px 1fr 22px;gap:2px 10px;padding:15px 0 14px}
+  .ukaz em{font-size:18px}
+  .ukaz b{font-size:44px}
+  .ukaz span{font-size:15px}
+  .razdel h2,.zag,.final h2{font-size:clamp(42px,12.6vw,60px);line-height:.95}
+  .nom,.metka{margin-bottom:18px}
+  .tekst .lid{font-size:23px}
+  .tekst .ud{font-size:19px}
+  .dve,.storony,.shagi{grid-template-columns:1fr;gap:14px}
+  .dve article,.storony article{padding:24px 22px 22px}
+  .shagi{gap:30px}
+  .shagi li:before{font-size:64px;margin-bottom:10px}
+  /* лента: прокрутка внутри, страница вбок не едет */
+  .lenta{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-20px;margin-right:-20px;padding:0 20px 10px;scroll-padding-left:20px;scrollbar-width:none}
+  .lenta::-webkit-scrollbar{display:none}
+  .ril{flex:0 0 64%;scroll-snap-align:start}
+  .final .b{width:100%;font-size:20px}
+  .podval{flex-direction:column;align-items:flex-start}
+  .final{padding-bottom:110px}
+  .lipkaya{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(245,242,236,.97) 70%,rgba(245,242,236,0));transition:transform .2s,opacity .2s}
+  .lipkaya .b{width:100%;box-shadow:0 8px 24px rgba(120,40,0,.28)}
+  .lipkaya.skryta{transform:translateY(110%);opacity:0;pointer-events:none}
+}
+
+/* превью для соцсетей: страница в окне 1200x630 с ?og */
+html.og .shapka,html.og .lipkaya{display:none}
+html.og .afisha{min-height:630px;height:630px;border:0}
+html.og .afisha>.w{padding-top:0;padding-bottom:0;align-items:center;grid-template-columns:1.25fr 1fr;gap:56px}
+html.og .afisha h1{font-size:112px;margin-bottom:28px}
+html.og .afisha .b{display:none}
+html.og .pod{margin:0}
+html.og .ukaz a{padding:12px 0 11px}
+html.og .ukaz b{font-size:46px}
+html.og .ukaz span{display:none}
+html.og .og-marka{display:block}
+.og-marka{display:none;font:800 30px/1 var(--hd);margin:0 0 30px}
+.og-marka i{font-style:normal;color:var(--ak)}
+</style>
+<script>if(location.search.indexOf('og')>-1)document.documentElement.className='og';</script>
+</head>
+<body>
+<header class="shapka">
+ <div class="w">
+  <a class="marka" href="#top">Бизнес <span class="nw">по<i>-</i>русски</span></a>
+  <nav class="menu" aria-label="Услуги">
+   <a href="#montazh">Монтаж</a>
+   <a href="#rilsy">Рилсы</a>
+   <a href="#semka">Съёмка</a>
+   <a href="#ii">ИИ</a>
+  </nav>
+  <a class="b" href="https://t.me/ingvarcrypto" target="_blank" rel="noopener">Написать в&nbsp;Телеграм</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="afisha" aria-labelledby="glavnoe">
+ <div class="w">
+  <div>
+   <p class="og-marka">Бизнес <span class="nw">по<i>-</i>русски</span></p>
+   <h1 id="glavnoe">Ролики, которые находят вам <span>покупателей</span></h1>
+   <p class="pod"><b>Снимаем, монтируем, режем рилсы.</b><i>От&nbsp;вас&nbsp;- только рассказать о&nbsp;своём деле.</i></p>
+   <a class="b" id="tg-verh" href="https://t.me/ingvarcrypto" target="_blank" rel="noopener">Написать в&nbsp;Телеграм</a>
+  </div>
+  <nav class="ukaz" aria-label="Услуги">
+   <a href="#montazh"><em>- 01</em><b>Монтаж</b><span>Видео лежит на&nbsp;телефоне&nbsp;- сделаем из&nbsp;него ролики</span></a>
+   <a href="#rilsy"><em>- 02</em><b>Рилсы</b><span>Длинный выпуск работает каждый день, а&nbsp;не&nbsp;один раз</span></a>
+   <a href="#semka"><em>- 03</em><b>Съёмка</b><span>Снимать нечего&nbsp;- приезжайте и&nbsp;говорите</span></a>
+   <a href="#ii"><em>- 04</em><b>ИИ</b><span>ИИ работает на&nbsp;вас: в&nbsp;роликах и&nbsp;в&nbsp;деле</span></a>
+  </nav>
+ </div>
+</section>
+
+<!-- 01 Монтаж -->
+<section class="razdel" id="montazh" aria-labelledby="montazh-t">
+ <div class="w">
+  <p class="nom"><b>- 01</b> Монтаж</p>
+  <h2 id="montazh-t">Видео лежит на&nbsp;телефоне&nbsp;- сделаем из&nbsp;него ролики</h2>
+  <div class="tekst">
+   <p class="lid">С&nbsp;мероприятий, с&nbsp;производства, со&nbsp;старых съёмок. Присылаете папку ссылкой или прямо с&nbsp;телефона.</p>
+   <p>Сначала смотрите черновик и&nbsp;говорите словами, что поменять. Потом получаете ролик в&nbsp;полном качестве.</p>
+  </div>
+  <div class="lenta" data-razdel="montazh" hidden></div>
+ </div>
+</section>
+
+<!-- 02 Рилсы -->
+<section class="razdel tmn" id="rilsy" aria-labelledby="rilsy-t">
+ <div class="w">
+  <p class="nom"><b>- 02</b> Рилсы</p>
+  <h2 id="rilsy-t">Длинный выпуск работает каждый день, а&nbsp;не&nbsp;один раз</h2>
+  <div class="tekst">
+   <p class="lid">Интервью, подкаст, эфир до&nbsp;конца смотрят немногие. Мы находим места, где мысль цепляет сама по&nbsp;себе.</p>
+   <p>Из&nbsp;них&nbsp;- короткие вертикальные ролики: зацепка в&nbsp;первые секунды, титры, обложка, подпись.</p>
+   <p class="ud">По&nbsp;коротким роликам вас находят новые люди.</p>
+  </div>
+  <div class="lenta" data-razdel="rilsy" hidden></div>
+ </div>
+</section>
+
+<!-- 03 Съёмка -->
+<section class="razdel" id="semka" aria-labelledby="semka-t">
+ <div class="w">
+  <p class="nom"><b>- 03</b> Съёмка</p>
+  <h2 id="semka-t">Снимать нечего&nbsp;- приезжайте и&nbsp;говорите</h2>
+  <div class="tekst">
+   <p class="lid">Вы рассказываете о&nbsp;своём деле, остальное наше: суфлёр, звук, камеры.</p>
+   <p class="tech">Снимаем на&nbsp;две <span class="nw">Sony FX3</span> и&nbsp;<span class="nw">Canon C70</span> в&nbsp;<span class="nw">4K HDR</span>, звук пишем отдельно. Цвет и&nbsp;монтаж&nbsp;- в&nbsp;DaVinci.</p>
+   <p class="ud">Выглядит как кино, а&nbsp;не&nbsp;как телефон на&nbsp;вытянутой руке.</p>
+  </div>
+  <div class="lenta" data-razdel="semka" hidden></div>
+ </div>
+</section>
+
+<!-- 04 ИИ -->
+<section class="razdel tmn" id="ii" aria-labelledby="ii-t">
+ <div class="w">
+  <p class="nom"><b>- 04</b> ИИ</p>
+  <h2 id="ii-t">ИИ работает на&nbsp;вас: в&nbsp;роликах и&nbsp;в&nbsp;деле</h2>
+  <div class="dve">
+   <article>
+    <h3>Ролики с&nbsp;ИИ</h3>
+    <p class="lid">Мультфильм про ваше дело: сначала тема, которая цепляет всех, потом&nbsp;- вы.</p>
+    <p>Английская версия готового ролика&nbsp;- с&nbsp;титрами и&nbsp;закадровым голосом, если продаёте за&nbsp;границу.</p>
+   </article>
+   <article>
+    <h3>ИИ в&nbsp;вашей работе</h3>
+    <p class="lid">Отчёты, письма, таблицы, ответы клиентам.</p>
+    <p>Мы сами так работаем в&nbsp;нескольких проектах: то, на&nbsp;что уходили часы, теперь занимает минуты.</p>
+    <p class="ud">Покажем и&nbsp;настроим у&nbsp;вас.</p>
+   </article>
+  </div>
+  <div class="lenta" data-razdel="ii" hidden></div>
+ </div>
+</section>
+
+<!-- От вас и от нас -->
+<section class="dvoe" aria-labelledby="dvoe-t">
+ <div class="w">
+  <h2 class="zag" id="dvoe-t">От&nbsp;вас и&nbsp;от&nbsp;нас</h2>
+  <div class="storony">
+   <article>
+    <h3>От&nbsp;вас</h3>
+    <ul>
+     <li>рассказать, чем вы занимаетесь;</li>
+     <li>прислать, что уже есть: папку, выпуск, ссылку на&nbsp;соцсети. Нет ничего&nbsp;- приехать на&nbsp;съёмку;</li>
+     <li>посмотреть черновик и&nbsp;сказать, что поменять.</li>
+    </ul>
+   </article>
+   <article class="my">
+    <h3>От&nbsp;нас</h3>
+    <ul>
+     <li>понять, что из&nbsp;вашего дела зацепит людей;</li>
+     <li>снять, смонтировать, нарезать;</li>
+     <li>титры, обложки, подписи под каждую площадку;</li>
+     <li>отдать готовые ролики&nbsp;- выкладываете у&nbsp;себя.</li>
+    </ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- Как начать -->
+<section class="nachalo" aria-labelledby="nachalo-t">
+ <div class="w">
+  <h2 class="zag" id="nachalo-t">Как начать</h2>
+  <ol class="shagi">
+   <li><b>Пишете в&nbsp;Телеграм, чем занимаетесь, и&nbsp;присылаете ссылку на&nbsp;соцсети или выпуски.</b></li>
+   <li><b>Мы смотрим и&nbsp;отвечаем, какие ролики из&nbsp;этого выйдут.</b><span>Созваниваемся.</span></li>
+   <li><b>Делаем первые ролики.</b><span>Вы смотрите, правите и&nbsp;выкладываете.</span></li>
+  </ol>
+ </div>
+</section>
+</main>
+
+<!-- Напоследок -->
+<footer class="final" id="svyaz">
+ <div class="w">
+  <p class="metka">Напоследок</p>
+  <h2>Пришлите ссылку на&nbsp;ваши соцсети или выпуски&nbsp;- <span>скажем, что из&nbsp;них получится.</span></h2>
+  <a class="b" id="tg-niz" href="https://t.me/ingvarcrypto" target="_blank" rel="noopener">Написать в&nbsp;Телеграм</a>
+  <div class="podval">
+   <p class="marka">Бизнес <span class="nw">по<i>-</i>русски</span></p>
+   <nav aria-label="Услуги">
+    <a href="#montazh">Монтаж</a><a href="#rilsy">Рилсы</a><a href="#semka">Съёмка</a><a href="#ii">ИИ</a>
+   </nav>
+  </div>
+ </div>
+</footer>
+
+<div class="lipkaya skryta" id="lipkaya">
+ <a class="b" href="https://t.me/ingvarcrypto" target="_blank" rel="noopener">Написать в&nbsp;Телеграм</a>
+</div>
+
+<script>
+(function(){
+  /* ленты разделов из ROLIKI */
+  document.querySelectorAll('.lenta[data-razdel]').forEach(function(l){
+    var spisok=(typeof ROLIKI!=='undefined'&&ROLIKI[l.dataset.razdel])||[];
+    if(!spisok.length)return;
+    spisok.forEach(function(r){
+      var kart=document.createElement('div');kart.className='ril';
+      var kn=document.createElement('button');kn.type='button';kn.className='ob';
+      kn.setAttribute('data-video',r.v);kn.setAttribute('aria-label','Смотреть: '+(r.podpis||'ролик'));
+      var im=document.createElement('img');im.src=r.o;im.alt='';im.width=540;im.height=960;
+      kn.appendChild(im);kart.appendChild(kn);
+      if(r.podpis){var nz=document.createElement('span');nz.className='nz';nz.textContent=r.podpis;kart.appendChild(nz);}
+      l.appendChild(kart);
+    });
+    l.hidden=false;
+  });
+
+  /* ролик создаётся только по нажатию и играет на месте обложки; другой - на паузу */
+  function pauza(krome){document.querySelectorAll('video').forEach(function(v){if(v!==krome)v.pause();});}
+  document.addEventListener('click',function(e){
+    var kn=e.target.closest('[data-video]');if(!kn)return;
+    var v=document.createElement('video');
+    v.preload='none';v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');
+    v.src=kn.getAttribute('data-video');
+    var im=kn.querySelector('img');if(im)v.poster=im.src;
+    var mesto=document.createElement('div');mesto.className='ob';mesto.appendChild(v);
+    kn.replaceWith(mesto);
+    pauza(v);
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  });
+  document.addEventListener('play',function(e){pauza(e.target);},true);
+
+  /* прилипшая кнопка видна, когда верхней и нижней кнопок нет на экране */
+  var lip=document.getElementById('lipkaya');
+  if('IntersectionObserver' in window){
+    var vidno={};
+    var io=new IntersectionObserver(function(z){
+      z.forEach(function(x){vidno[x.target.id]=x.isIntersecting;});
+      lip.classList.toggle('skryta',!!(vidno['tg-verh']||vidno['tg-niz']));
+    });
+    io.observe(document.getElementById('tg-verh'));io.observe(document.getElementById('tg-niz'));
+  }else{lip.classList.remove('skryta');}
+})();
+</script>
+</body>
+</html>
